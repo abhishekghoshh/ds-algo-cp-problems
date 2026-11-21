@@ -1,7 +1,7 @@
 package com.problems.array;
 
 /*
- * Problem link :
+ * Problem link:
  * https://leetcode.com/problems/find-the-minimum-area-to-cover-all-ones-i/description/
  *
  * Solution link :
@@ -14,14 +14,18 @@ public class FindTheMinimumAreaToCoverAllOnes1 {
     }
 
     private static void type1() {
-        int[][] grid = {{0, 1, 0}, {1, 0, 1}};
+        int[][] grid = {
+                {0, 1, 0},
+                {1, 0, 1}
+        };
         int ans = minimumArea(grid);
         System.out.println(ans);
     }
 
     // we will try to squeeze the all 4 sides
     public static int minimumArea(int[][] grid) {
-        int r = grid.length, c = grid[0].length;
+        int r = grid.length;
+        int c = grid[0].length;
 
         // shrink the top side first
         boolean flag = false;
@@ -37,7 +41,7 @@ public class FindTheMinimumAreaToCoverAllOnes1 {
         }
         if (top == r) return 0;
 
-        // shrink the left side then we will change the boundary of (i,j) accordingly
+        // shrink the left side; then we will change the boundary of (i,j) accordingly
         int left = 0;
         flag = false;
         for (int i = 0; i < c; i++) {
@@ -50,7 +54,7 @@ public class FindTheMinimumAreaToCoverAllOnes1 {
             if (flag) break;
             left++;
         }
-        // shrink the bottom side then we will change the boundary of (i,j) accordingly
+        // shrink the bottom side; then we will change the boundary of (i,j) accordingly
         flag = false;
         int bottom = r - 1;
         for (int i = r - 1; i > top; i--) {
@@ -62,7 +66,7 @@ public class FindTheMinimumAreaToCoverAllOnes1 {
             if (flag) break;
             bottom--;
         }
-        // shrink the right side then we will change the boundary of (i,j) accordingly
+        // shrink the right side; then we will change the boundary of (i,j) accordingly
         flag = false;
         int right = c - 1;
         for (int i = c - 1; i > left; i--) {

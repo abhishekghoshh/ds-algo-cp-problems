@@ -3,6 +3,8 @@ package com.problems.array;
 /*
  * Problem link :
  * https://leetcode.com/problems/max-consecutive-ones/
+ *
+ * This is probably a different problem from the one in the link.
  * https://www.naukri.com/code360/problems/traffic_6682625
  * 
  * Solution link :
@@ -25,16 +27,16 @@ public class MaxConsecutiveOnes {
 	// space complexity O(1)
 	private static void type3() {
 		int[] nums = { 1, 1, 0, 1, 1, 1 };
-		int max = 0, length = 0;
+		int max = 0;
+        int length = 0;
 		for (int num : nums) {
 			if (num == 1) {
 				length++;
+                max = Math.max(length, max);
 			} else {
-				max = Math.max(length, max);
 				length = 0;
 			}
 		}
-		max = Math.max(length, max);
 		System.out.println("max length is " + length);
 	}
 
@@ -44,7 +46,9 @@ public class MaxConsecutiveOnes {
 	// space complexity O(1)
 	private static void type2() {
 		int[] nums = { 1, 1, 0, 1, 1, 1 };
-		int n = nums.length, length = 0, start = 0;
+		int n = nums.length;
+        int length = 0;
+        int start = 0;
 		for (int i = 0; i < n; i++) {
 			if (nums[i] == 1)
 				length = Math.max(length, i - start + 1);
@@ -59,7 +63,8 @@ public class MaxConsecutiveOnes {
 	// space complexity O(1)
 	private static void type1() {
 		int[] nums = { 1, 1, 0, 1, 1, 1 };
-		int n = nums.length, length = 0;
+		int n = nums.length;
+        int length = 0;
 		for (int i = 0; i < n; i++)
 			for (int j = i; j < n; j++) {
 				if (nums[j] == 0) break;

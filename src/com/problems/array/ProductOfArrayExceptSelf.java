@@ -66,13 +66,14 @@ public class ProductOfArrayExceptSelf {
     // in another loop we will calculate the ans
     public static int[] productExceptSelf2(int[] nums) {
         int n = nums.length;
-        int[] left = new int[n], right = new int[n];
+        int[] left = new int[n];
+        int[] right = new int[n];
         int[] ans = new int[n];
         // calculating the left prefix mul
         for (int i = 0; i < n; i++) {
             left[i] = nums[i] * (i > 0 ? left[i - 1] : 1);
         }
-        // calculating the left right mul
+        // calculating the right prefix mul
         for (int i = n - 1; i >= 0; i--) {
             right[i] = nums[i] * (i < n - 1 ? right[i + 1] : 1);
         }
@@ -86,10 +87,10 @@ public class ProductOfArrayExceptSelf {
     }
 
     // brute force approach
-    // time complexity O(2n) if there is no 0 element in nums array
-    // O(n) if there is atleast one zero element
+    // time complexity O(2n) if there is no element with value 0 in nums array
+    // O(n) if there is at least one zero element
     // space complexity O(1)
-    // its not bad approach though
+    // it's not bad approach though
     private static void type2() {
         int[] nums = {-1, 1, 0, -3, 3};
         int[] ans = productExceptSelf1(nums);
@@ -101,7 +102,8 @@ public class ProductOfArrayExceptSelf {
     public static int[] productExceptSelf1(int[] nums) {
         int n = nums.length;
         long mul = 1;
-        int zeroCount = 0, zeroIndex = -1;
+        int zeroCount = 0;
+        int zeroIndex = -1;
         // we will find the zero frequency and zero index
         for (int i = 0; i < n; i++) {
             if (nums[i] == 0) {
@@ -115,7 +117,7 @@ public class ProductOfArrayExceptSelf {
         int[] res = new int[n];
         // if there are more than one 0 then we the ans will be the array of all zeros
         if (zeroCount > 1) return res;
-        // of there is only one zero then all the indices will be 0
+        // of there is only one zero, then all the indices will be 0
         // only then index which has that 0 will have the multiplication value
         if (zeroCount == 1) {
             res[zeroIndex] = (int) mul;

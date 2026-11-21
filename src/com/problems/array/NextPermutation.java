@@ -7,7 +7,7 @@ import static com.util.ArrayUtil.swap;
  * Problem link
  * https://leetcode.com/problems/next-permutation/
  * https://leetcode.com/problems/next-greater-element-iii/
- * https://www.codingninjas.com/codestudio/problems/893046
+ * https://www.naukri.com/code360/problems/893046
  *
  * solution link
  * https://www.youtube.com/watch?v=JDOXKqF60RQ&t=1s
@@ -17,7 +17,7 @@ import static com.util.ArrayUtil.swap;
  * */
 public class NextPermutation {
 
-	// a number is linearly increasing from the back to a certain point and we have
+	// a number is linearly increasing from the back to a certain point, and we have
 	// to find that point
 	// In 13542 -> break point is 3 that mean we can divide the number by 13 - 542.
 	// now we have to change this prefix such a way it will be the minimum biggest

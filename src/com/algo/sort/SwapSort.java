@@ -1,5 +1,7 @@
 package com.algo.sort;
 
+import com.util.ArrayUtil;
+
 import static com.util.PrintUtl.print;
 
 public class SwapSort {
@@ -13,13 +15,11 @@ public class SwapSort {
 		int n = nums.length;
 		int i = 0;
 		while (i < n) {
-			// it means 'i' is 'i-1'th index,
-			// and we don't need to change anything
+			// it means 'i' is 'i-1'th index, and we don't need to change anything
 			if (nums[i] == i + 1) {
 				i++;
 			} else {
-				// we will place the arr[i] to its actual position
-				// item should be in the item-1 position
+				// we will place the arr[i] to its actual position, item should be in the item-1 position
 				int item = nums[i];
 				swap(nums, i, item - 1);
 			}
@@ -28,8 +28,6 @@ public class SwapSort {
 	}
 
 	static void swap(int[] arr, int i, int j) {
-		int temp = arr[j];
-		arr[j] = arr[i];
-		arr[i] = temp;
+        ArrayUtil.swap(arr, i, j);
 	}
 }

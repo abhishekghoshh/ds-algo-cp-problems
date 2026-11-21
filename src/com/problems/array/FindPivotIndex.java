@@ -16,6 +16,28 @@ public class FindPivotIndex {
         type1();
         type2();
         type3();
+        type4();
+    }
+
+    // Most optimized approach without using prefix sum
+    private static void type4() {
+        int[] nums = {1, 7, 3, 6, 5, 6};
+        int ans = pivotIndex4(nums);
+        System.out.println(ans);
+    }
+
+    private static int pivotIndex4(int[] nums) {
+        int n = nums.length;
+        int sum = 0;
+        for (int num : nums) sum += num;
+        int leftSum = 0;
+        int rightSum = sum;
+        for (int i = 0; i < n; i++) {
+            rightSum -= nums[i];
+            if (leftSum == rightSum) return i;
+            leftSum += nums[i];
+        }
+        return -1;
     }
 
     // most optimized approach using just only suffix sum
@@ -78,7 +100,8 @@ public class FindPivotIndex {
     private static int pivotIndex1(int[] nums) {
         int n = nums.length;
         for (int i = 0; i < n; i++) {
-            int prefixSum = 0, suffixSum = 0;
+            int prefixSum = 0;
+            int suffixSum = 0;
             for (int j = i - 1; j >= 0; j--) prefixSum += nums[j];
             for (int j = i + 1; j < n; j++) suffixSum += nums[j];
             if (prefixSum == suffixSum) return i;

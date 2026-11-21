@@ -40,7 +40,8 @@ public class RangeSumQueryImmutable {
         }
 
         public int sumRange(int left, int right) {
-            return (left != 0) ? (prefixSum[right] - prefixSum[left - 1])
+            return (left != 0) ?
+                    (prefixSum[right] - prefixSum[left - 1])
                     : prefixSum[right];
         }
     }

@@ -6,7 +6,7 @@ package com.problems.array;
  * https://leetcode.com/problems/find-the-count-of-monotonic-pairs-i/description/
  * https://leetcode.com/problems/find-the-count-of-monotonic-pairs-ii/
  *
- * Solution link :
+ * Solution ₹link :
  *
  */
 public class FindTheCountOfMonotonicPairs {

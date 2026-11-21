@@ -5,7 +5,7 @@ import java.util.List;
 
 /*
  * Problem link
- * https://www.codingninjas.com/studio/problems/superior-elements_6783446
+ * https://www.naukri.com/code360/problems/superior-elements_6783446
  *
  *
  * solution link
@@ -19,18 +19,27 @@ public class LeadersInAnArray {
         type2();
     }
 
+    // optimized approach
+    // We will traverse the array from right to left
+    // we will keep track of the max value
+    // if the current value is greater than the max then is greater than all the right
     private static void type2() {
         int[] nums = {1, 2, 3, 2};
+        List<Integer> answer = superiorElements2(nums);
+        System.out.println(answer);
+    }
+
+    private static List<Integer> superiorElements2(int[] nums) {
         int n = nums.length;
         List<Integer> answer = new ArrayList<>();
         int max = Integer.MIN_VALUE;
-        for (int i = n - 2; i >= 0; i--) {
+        for (int i = n - 1; i >= 0; i--) {
             if (nums[i] > max) {
                 max = nums[i];
                 answer.add(max);
             }
         }
-        System.out.println(answer);
+        return answer;
     }
 
     // brute force approach
@@ -38,6 +47,11 @@ public class LeadersInAnArray {
     // space complexity O(1)
     private static void type1() {
         int[] nums = {1, 2, 3, 2};
+        List<Integer> answer = superiorElements1(nums);
+        System.out.println(answer);
+    }
+
+    private static List<Integer> superiorElements1(int[] nums) {
         int n = nums.length;
         List<Integer> answer = new ArrayList<>();
         for (int i = n - 1; i >= 0; i--) {
@@ -50,6 +64,6 @@ public class LeadersInAnArray {
             }
             if (isGreaterThanAllRight) answer.add(nums[i]);
         }
-        System.out.println(answer);
+        return answer;
     }
 }

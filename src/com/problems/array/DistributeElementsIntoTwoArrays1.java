@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
- * Problem link :
+ * Problem link:
  * https://leetcode.com/problems/distribute-elements-into-two-arrays-i/
  *
  * Solution link :
@@ -28,7 +28,8 @@ public class DistributeElementsIntoTwoArrays1 {
     // todo study it one more time
     private static int[] resultArray2(int[] nums) {
         int idx = 0;
-        for (int i = 2; i < nums.length; i++) {
+        int n = nums.length;
+        for (int i = 2; i < n; i++) {
             if (nums[idx] > nums[i - 1]) {
                 int num = nums[i];
                 idx++;
