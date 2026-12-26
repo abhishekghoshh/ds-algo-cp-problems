@@ -43,15 +43,41 @@ public class LongestRepeatingCharacterReplacement {
      * We can use the sliding window approach. The window size will be dynamic, and we will shrink the window when the number of replacements exceeds k.
      * The result will be the maximum window size observed at each iteration.
      * */
+
+
+    /*
+    * Pattern Signal: "Longest contiguous substring/subarray with at most k violations/replacements" →
+    * Sliding Window (non-shrinking optimization when only maximum length is needed).
+    *
+    * */
     public static void main(String[] args) {
         type1();
         type2();
         type3();
     }
 
-    // todo optimized approach using the sliding window
-    //  see the solution first then come up with the intuition
-    //  lets take the series of A B C D E E E A B C F F A B F F F and k is 3
+
+    // Best Practical Approach (Sliding Window with Monotonic maxFreq)
+    // Only change from the last approach is that, previously we were calculating the max frequency everytime we shrink the window,
+    // but here we will not calculate it everytime
+
+    // Underlying Insight: We only care about finding a window strictly larger than the best valid window found so far.
+    // A larger valid window requires a strictly larger maxFreq
+    // (since windowLen - maxFreq <= k implies windowLen <= maxFreq + k).
+    // Therefore, we never need to decrement maxFreq when shrinking left! If the window becomes invalid,
+    // we shift left by 1, keeping the window size constant until a new character pushes maxFreq higher.
+    // so the maxFreq will be monotonically increasing using the outer loop
+
+    // Complexity:
+    // - Time: O(N), independent of the alphabet size
+    // - Space: O(1) for ASCII characters,
+    //      for Unicode characters it will be O(m) where m is the number of unique characters in the string
+    //
+    // Trade-off:
+    // maxFreq is not recalculated after shrinking the window. It acts as a high-water mark,
+    // so a stale value may be greater than the true frequency in the current window.
+    // This is intentional: the window never needs to shrink below the best valid length
+    // already found.
     private static void type3() {
         String s = "BAAAB";
         int k = 2;
@@ -64,29 +90,20 @@ public class LongestRepeatingCharacterReplacement {
         char[] arr = s.toCharArray();
         int n = arr.length;
         int[] freq = new int[26];
-        // we will use 2 pointer
-        int left = 0, right = 0;
+        int left = 0;
         int max = 0;
-        int currMaxFreq = 0;
-        while (right < n) {
-            int rightCh = arr[right++] - 'A';
-            freq[rightCh]++;
-            // update a maximum frequency of any character in the current window
-            currMaxFreq = Math.max(currMaxFreq, freq[rightCh]);
-            //  todo we will choose the character with the most freq to be the target character
-            // We are allowed to have at most k replacements in the window...
-            // So, if max character frequency + distance between beg and end is greater than k...
-            // this means we have considered changing more than k characters.
-            // So we will shrink the window from the left side
-            // Then there are more characters in the window than we can replace, and we need to shrink the window...
-            // todo let's say the target characters are on the left side so if we shrink then those will be deleted still we don't need to bother,
-            //  Note: we don't need to update maxFreq here even though we are shrinking the window
-            //  because we do not need to decrease the max frequency as the result will be impacted by only a higher max freq
-            //  even if we are computing it wrong at some point still we don't need to decrease
-            //  later if we find any higher maxFreq then only it will impact the answer
-            while ((right - left + 1) - currMaxFreq > k) {
-                int leftCh = arr[left++] - 'A'; // getting the left char and also incrementing left ptr
-                freq[leftCh]--; // decreasing the character frequency
+        int maxF = 0;
+        for (int right = 0; right < n; right++) {
+            int idx = arr[right] - 'A';
+            freq[idx]++;
+            maxF = Math.max(maxF, freq[idx]);
+            while ((right - left + 1) - maxF > k) {
+                freq[arr[left++] - 'A']--; // decreasing the frequency of the left character and incrementing the left pointer
+                // here we will just shrink the window and decrease the frequency
+                // we will not recalculate the maxF
+                // because that will only decrease the maxF and we don't need to decrease it because
+                // we only care about finding a window strictly larger than the best valid window found so far
+                // Let the outer loop finds a higher maxFreq
             }
             // Get the length of repeating character..
             max = Math.max(max, (right - left + 1));
@@ -96,7 +113,9 @@ public class LongestRepeatingCharacterReplacement {
 
 
     // like the previous, but here we will not calculate everytime
-    // once (right - left + 1) - maxF > k then we will shrink the left side and calculate maxF again
+    // if this value (right - left + 1) - maxF less than k, that means we can replace the characters to make all the characters same in that range
+    // so we will keep expanding the right pointer and calculating the maxF
+    // if this value (right - left + 1) - maxF > k then we will shrink the left side and calculate maxF again
     private static void type2() {
         String s = "BAAAB";
         int k = 2;
@@ -110,16 +129,15 @@ public class LongestRepeatingCharacterReplacement {
         int[] freq = new int[26];
         int max = 0;
         int maxF = 0;
-        for (int right = 0, left = 0; right < n; right++) {
-            int pos = arr[right] - 'A';
-            freq[pos]++;
-            maxF = Math.max(maxF, freq[pos]);
+        int left = 0;
+        for (int right = 0; right < n; right++) {
+            int idx = arr[right] - 'A';
+            freq[idx]++;
+            maxF = Math.max(maxF, freq[idx]);
             // max character changes is more than k, so we will try to shrink the left side
             while ((right - left + 1) - maxF > k) {
-                int leftPos = arr[left++] - 'A';
-                freq[leftPos]--;
-                // and again calculating the maximum freq
-                maxF = max(freq);
+                freq[arr[left++] - 'A']--; // decreasing the frequency of the left character and incrementing the left pointer
+                maxF = max(freq); // calculating the maximum freq again after shrinking the left side of the window
             }
             // Get the length of repeating character..
             max = Math.max(max, (right - left + 1));
@@ -138,6 +156,8 @@ public class LongestRepeatingCharacterReplacement {
 
     // for every index we will try to expand it the characters can be changed
     // into the character which has the max freq in that range
+    // For every substring s[i..j], find the most frequent character (maxFreq).
+    // The number of replacements needed is (j - i + 1) - maxFreq. If this is <= k, update maxLen.
     private static void type1() {
         String s = "BAAAB";
         int k = 2;
@@ -151,15 +171,16 @@ public class LongestRepeatingCharacterReplacement {
         int n = arr.length;
         int[] freq = new int[26];
         int max = 0;
-        for (int i = 0; i < n; i++) {
+        for (int left = 0; left < n; left++) {
             int maxF = 0;
-            for (int j = i; j < n; j++) {
-                int pos = arr[j] - 'A';
-                freq[pos]++;
-                maxF = Math.max(maxF, freq[pos]);
+            for (int right = left; right < n; right++) {
+                int idx = arr[right] - 'A';
+                freq[idx]++;
+                maxF = Math.max(maxF, freq[idx]);
                 // max character changes is more than k
-                if ((j - i + 1) - maxF > k) break;
-                max = Math.max(max, (j - i + 1));
+                if ((right - left + 1) - maxF > k)
+                    break;
+                max = Math.max(max, (right - left + 1));
             }
             Arrays.fill(freq, 0);
         }
